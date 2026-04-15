@@ -31,11 +31,9 @@ async def main():
 
     # Load API keys from environment
     serpapi_key = os.getenv("SERPAPI_KEY") or config["api"].get("serpapi_key")
-    anthropic_key = os.getenv("ANTHROPIC_KEY") or config["api"].get("anthropic_key")
-    notion_token = os.getenv("NOTION_TOKEN") or config["api"].get("notion_token")
 
-    if not all([serpapi_key, notion_token]):
-        print("Error: Missing API keys. Set SERPAPI_KEY and NOTION_TOKEN environment variables.")
+    if not serpapi_key:
+        print("Error: Missing SerpAPI key. Set SERPAPI_KEY environment variable or add to config.json")
         sys.exit(1)
 
     # Determine search query
@@ -95,22 +93,22 @@ async def main():
         analyzed_leads.append(lead)
         print("done")
 
-    # Step 3: Upload to Notion
-    print("Uploading to Notion...")
-    notion_client = NotionClient(notion_token, config["notion"]["database_id"])
+    # Step 3: Queue leads for upload to Notion
+    print("Queuing leads for Notion...")
+    notion_client = NotionClient(database_id=config["notion"]["database_id"])
 
     for lead in analyzed_leads:
         try:
             response = notion_client.add_lead(lead)
-            # Check if successful
-            if "id" not in response:
-                print(f"  Warning: Failed to add {lead['business_name']}: {response.get('message', 'Unknown error')}")
-            else:
-                print(f"  Added: {lead['business_name']}")
+            print(f"  Queued: {lead['business_name']}")
         except Exception as e:
-            print(f"  Error adding {lead['business_name']}: {e}")
+            print(f"  Error queueing {lead['business_name']}: {e}")
 
-    print("\nDone! Check your Notion database for new leads.")
+    # Save to JSON file
+    save_result = notion_client.save_batch()
+    print(f"\n✅ Done! Saved {len(analyzed_leads)} leads to discovered_leads.json")
+    print(f"   File: {save_result.get('file', 'discovered_leads.json')}")
+    print("\n⏭️  Next: Share the discovered_leads.json file to upload to Notion.")
 
 if __name__ == "__main__":
     asyncio.run(main())
