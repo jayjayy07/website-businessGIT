@@ -1,0 +1,422 @@
+[
+  {
+    "properties": {
+      "Business Name": "Cream Melbourne",
+      "Location": "Level1/296 Brunswick Street, enter/off Johnston St, Fitzroy VIC 3065, Australia",
+      "Phone": "+61 3 9415 1717",
+      "Website URL": "https://cream.melbourne/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 14\nLoad Time: 4106ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (219 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Q Hair Melbourne",
+      "Location": "3/237 Exhibition St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 422 056 250",
+      "Website URL": "",
+      "Mobile Responsive": "__NO__",
+      "Loads Properly": "__NO__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: Nonems\n"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Franck Provost Melbourne CBD Hair Salon",
+      "Location": "Shop 9, The Strand, 250 Elizabeth St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 7046 3721",
+      "Website URL": "https://salons.franckprovost.com.au/en/hairdresser/australia-61/australia/melbourne/franck-provost-5795",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 18\nLoad Time: 10012ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (109 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "JLO Salon & BARBER SHOP",
+      "Location": "Shop 10/222 Bourke St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9995 5474",
+      "Website URL": "https://www.facebook.com/j.lo.magic.salon",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 2\nLoad Time: 2526ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (111 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "D&Y Hair Design Bourke Street CBD",
+      "Location": "146 Bourke St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9639 8883",
+      "Website URL": "http://www.dyhairdesign.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 10006ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (30 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Aery Salon",
+      "Location": "on CBD Merigold on Collins, 13/243 Collins St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 423 791 941",
+      "Website URL": "http://aerysalon.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 2627ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (42 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Le Ciel Hair Salon",
+      "Location": "259 Queensberry St, Carlton VIC 3053, Australia",
+      "Phone": "+61 449 705 547",
+      "Website URL": "https://www.fresha.com/book-now/leciel-salon-i1x1lx5p/all-offer?pId=1099852",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 4070ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (28 found)\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Kis Hair On Bourke",
+      "Location": "6/95 Bourke St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9421 3178",
+      "Website URL": "https://www.kishair.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 10015ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (564 found)\n- Flash content (outdated)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Telleish Hair Studio",
+      "Location": "G01/89 Gladstone St, South Melbourne VIC 3205, Australia",
+      "Phone": "+61 3 9645 2631",
+      "Website URL": "http://www.telleishhairstudio.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 4740ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (8 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Rakis on Collins",
+      "Location": "Pleasance House, Level 2/178 Collins St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9654 6958",
+      "Website URL": "https://www.rakis.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Salon",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 22\nLoad Time: 10008ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (29 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Interior Designer Melbourne - Mark Alexander",
+      "Location": "Level 27/101 Collins St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 1300 133 326",
+      "Website URL": "https://markalexanderdesign.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 4698ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (215 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "MORC Interiors",
+      "Location": "7/577 Dorset Rd, Bayswater VIC 3153, Australia",
+      "Phone": "+61 3 8761 6769",
+      "Website URL": "https://www.morcinteriors.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 38\nLoad Time: 3847ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (35 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Twostyle Interiors",
+      "Location": "513 Victoria St, West Melbourne VIC 3003, Australia",
+      "Phone": "+61 3 8616 8364",
+      "Website URL": "http://www.twostyle.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 2\nLoad Time: 2761ms\n\nOutdated Patterns:\n- Lots of inline styles (85 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Alexander Pollock \u2013 Interior Designer Melbourne",
+      "Location": "Shop 2 R/170 St Kilda Rd, St Kilda VIC 3182, Australia",
+      "Phone": "+61 414 269 571",
+      "Website URL": "https://www.alexanderpollock.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 1159ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (16 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Hue and Space Interior Design",
+      "Location": "Please call for an appointment, 511 Dryburgh St, North Melbourne VIC 3051, Australia",
+      "Phone": "+61 437 005 431",
+      "Website URL": "http://www.hueandspace.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 2\nLoad Time: 4258ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (309 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Design + Diplomacy",
+      "Location": "54 Wellington St, Collingwood VIC 3066, Australia",
+      "Phone": "+61 3 9077 5175",
+      "Website URL": "http://www.designanddiplomacy.com/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 10010ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (20 found)\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "IN2 SPACE Interior Design and Project Management Melbourne",
+      "Location": "212 Berkeley St, Carlton VIC 3053, Australia",
+      "Phone": "+61 3 9348 1999",
+      "Website URL": "https://www.in2space.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 13\nLoad Time: 6153ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- <font> tags (use CSS instead)\n- Lots of inline styles (105 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Concept Commercial Interiors Melbourne",
+      "Location": "level 10/140 Bourke St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9650 8494",
+      "Website URL": "http://conceptci.com.au/office-fitout-melbourne/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 18\nLoad Time: 1531ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (90 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Designs to Inspire - Home Staging and Interiors Melbourne",
+      "Location": "27/137/145 Rooks Rd, Nunawading VIC 3131, Australia",
+      "Phone": "+61 1300 883 762",
+      "Website URL": "https://www.designstoinspire.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 19\nLoad Time: 5172ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (163 found)\n- Flash content (outdated)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Corso Design",
+      "Location": "449A Brunswick St, Fitzroy VIC 3065, Australia",
+      "Phone": "+61 3 8080 9233",
+      "Website URL": "https://corsodesign.com.au/?utm_source=gmb&utm_medium=organic&utm_campaign=gmb",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 10008ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (47 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Luma Landscapes",
+      "Location": "62 Crown St, Richmond VIC 3121, Australia",
+      "Phone": "+61 419 336 528",
+      "Website URL": "https://lumalandscapes.com.au/?utm_source=google&utm_medium=organic&utm_campaign=GMB+-+Luma+Landscape",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 2545ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (39 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "RYCOR Landscapes - Landscape Designer Melbourne",
+      "Location": "",
+      "Phone": "+61 1800 179 267",
+      "Website URL": "https://www.rycor.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 2\nLoad Time: 2967ms\n\nOutdated Patterns:\n- Lots of inline styles (336 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Green Kings Landscaping",
+      "Location": "",
+      "Phone": "+61 478 555 333",
+      "Website URL": "https://www.greenkingslandscaping.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 14\nLoad Time: 3197ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (311 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Anthony Scott Landscape Design",
+      "Location": "8/136 Park St, St Kilda West VIC 3182, Australia",
+      "Phone": "+61 419 000 617",
+      "Website URL": "http://www.anthonyscottlandscapedesign.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 12\nLoad Time: 3033ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (19 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Lush Landscaping Melbourne",
+      "Location": "",
+      "Phone": "+61 483 938 137",
+      "Website URL": "https://lushlandscaping.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 44\nLoad Time: 4287ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (22 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Hedge & Stone - Expert Landscape Designer in Melbourne, Victoria",
+      "Location": "30 Outhwaite Rd, Heidelberg Heights VIC 3081, Australia",
+      "Phone": "+61 418 563 938",
+      "Website URL": "https://hedgeandstone.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 2044ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (37 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Ian Barker Gardens",
+      "Location": "216 Canterbury Rd, Canterbury VIC 3126, Australia",
+      "Phone": "+61 3 9836 3130",
+      "Website URL": "http://www.ianbarkergardens.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 7\nLoad Time: 3220ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Andy Murray Landscape Design",
+      "Location": "Northcote VIC 3070, Australia",
+      "Phone": "+61 415 748 456",
+      "Website URL": "http://www.andymurraydesign.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 4327ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (24 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Jade Garden Design & Service",
+      "Location": "16 Banchory St, Essendon VIC 3040, Australia",
+      "Phone": "+61 407 531 270",
+      "Website URL": "https://www.jadegardendesign.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 3\nLoad Time: 3763ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (47 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Landart Landscape Design & Construction",
+      "Location": "2/17 Simms Rd, Greensborough VIC 3088, Australia",
+      "Phone": "+61 3 9475 3411",
+      "Website URL": "http://www.landartlandscapes.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Home Services",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 3903ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (72 found)"
+    }
+  }
+]

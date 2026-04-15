@@ -1,0 +1,422 @@
+[
+  {
+    "properties": {
+      "Business Name": "Gee What a Wedding",
+      "Location": "393 Spencer St, West Melbourne VIC 3003, Australia",
+      "Phone": "+61 405 984 679",
+      "Website URL": "https://geewhatawedding.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 8\nLoad Time: 1638ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (17 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Wedding Planning Melbourne",
+      "Location": "355 Wellington St, Clifton Hill VIC 3066, Australia",
+      "Phone": "+61 433 040 091",
+      "Website URL": "https://www.weddingplanningmelbourne.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 1431ms\n\nOutdated Patterns:\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Jenny Chiu Multilingual Wedding Planning, Celebrant & MC Services",
+      "Location": "605 St Kilda Rd, Melbourne VIC 3004, Australia",
+      "Phone": "+61 493 182 112",
+      "Website URL": "http://www.jennychiu.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 1\nLoad Time: 3575ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (102 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Oberoi Flowers Australia | best Wedding Planners Melbourne| best Wedding decorators melbourne |Hire Decorator in melbourne",
+      "Location": "28 Freiberger Grove, Clyde North VIC 3978, Australia",
+      "Phone": "+61 499 870 045",
+      "Website URL": "https://oberoiflowersaus.com/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 4579ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (73 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Minsik Co - Event & Wedding Stylist Melbourne",
+      "Location": "Level 19/263 William St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 411 556 007",
+      "Website URL": "https://minsik.co/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 7\nLoad Time: 3142ms\n\nOutdated Patterns:\n- <font> tags (use CSS instead)\n- Lots of inline styles (92 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Weddings by E - Wedding Planner & Stylist",
+      "Location": "",
+      "Phone": "+61 421 757 059",
+      "Website URL": "https://www.weddingsbye.com.au/love",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 4\nLoad Time: 1899ms\n\nOutdated Patterns:\n- Lots of inline styles (34 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "The Wedding Factor with Neha",
+      "Location": "Unit 5/9 Brand Dr, Thomastown VIC 3074, Australia",
+      "Phone": "+61 429 340 691",
+      "Website URL": "https://www.theweddingfactorwithneha.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 1\nLoad Time: 10010ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (164 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Prodigy Events",
+      "Location": "Factory 3/56 Quinn St, Preston VIC 3072, Australia",
+      "Phone": "+61 478 526 423",
+      "Website URL": "https://www.prodigyeventsvic.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 1916ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Easy Weddings",
+      "Location": "18 Miles St, Mulgrave VIC 3170, Australia",
+      "Phone": "+61 1800 155 122",
+      "Website URL": "https://www.easyweddings.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 1\nLoad Time: 3220ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (103 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "The Goodsmiths",
+      "Location": "161 Donald St, Brunswick East VIC 3057, Australia",
+      "Phone": "+61 3 9384 5272",
+      "Website URL": "https://thegoodsmiths.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Hospitality",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 1515ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (23 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "The Photo Studio",
+      "Location": "2 Hertford St, Fitzroy VIC 3065, Australia",
+      "Phone": "+61 1300 288 818",
+      "Website URL": "https://thephotostudio.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 1\nLoad Time: 10012ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Melbourne Photography",
+      "Location": "2 Gale St, Brunswick East VIC 3057, Australia",
+      "Phone": "+61 468 323 462",
+      "Website URL": "https://www.melbournephotography.com/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 12\nLoad Time: 4950ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (43 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Freelance Photographer Melbourne",
+      "Location": "57/53 Cambridge St, Collingwood VIC 3066, Australia",
+      "Phone": "+61 411 112 801",
+      "Website URL": "https://www.freelancephotographermelbourne.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 29\nLoad Time: 10004ms\n\nOutdated Patterns:\n- Lots of inline styles (119 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Melbourne Headshot Company",
+      "Location": "Suite 609/343 Little Collins St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 402 543 559",
+      "Website URL": "https://headshot.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 1314ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (10 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "artist photographer (Melbourne)",
+      "Location": "5/27-33 Raglan St, South Melbourne VIC 3205, Australia",
+      "Phone": "+61 3 9429 0800",
+      "Website URL": "http://www.artistphotographer.com/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 2\nLoad Time: 2919ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (174 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Verve Portraits",
+      "Location": "2 York St, Richmond VIC 3121, Australia",
+      "Phone": "+61 1300 083 783",
+      "Website URL": "https://www.verveportraits.com.au/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 26\nLoad Time: 3618ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (185 found)\n- Table-based layout (very outdated)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Pop! Photography",
+      "Location": "Suite 202/15 - 87 Gladstone St, South Melbourne VIC 3205, Australia",
+      "Phone": "+61 1800 960 919",
+      "Website URL": "https://www.popphotography.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 96\nLoad Time: 4252ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (426 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "The Melbourne Portrait Studio",
+      "Location": "14a Kearney Ave, Altona VIC 3018, Australia",
+      "Phone": "+61 483 909 588",
+      "Website URL": "http://www.themelbourneportraitstudio.com/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 4890ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (47 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Man With A Camera Photography",
+      "Location": "1/530 Little Collins St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 450 586 561",
+      "Website URL": "https://www.manwithacamera.com.au/?utm_source=google&utm_medium=gmb&utm_campaign=organic",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 20\nLoad Time: 3621ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (301 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Photoform",
+      "Location": "Suite 16 Level 7/37 Swanston St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 411 614 905",
+      "Website URL": "https://photoform.com.au/?utm_source=google&utm_medium=organic&utm_campaign=business_profile",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 42\nLoad Time: 4479ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (598 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "MRE \u2014 Melbourne Real Estate",
+      "Location": "12 Yarra St, South Yarra VIC 3141, Australia",
+      "Phone": "+61 3 9829 2900",
+      "Website URL": "http://www.mre.today/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 126\nLoad Time: 10010ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (292 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "MRE \u2014 Melbourne Real Estate",
+      "Location": "8/127-141 A'Beckett St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9829 2900",
+      "Website URL": "https://www.mre.today/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 126\nLoad Time: 10012ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (292 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Harcourts Melbourne City",
+      "Location": "107/517 Flinders Ln, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9664 8100",
+      "Website URL": "https://www.melbourneharcourts.com.au/?utm_content=Harcourts+Melbourne+City&utm_campaign=Google+My+Business&utm_medium=organic&utm_source=google&utm_term=plcid_8607409510082379032",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 79\nLoad Time: 2841ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (33 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Galldon Real Estate",
+      "Location": "51 Hardware Ln, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9670 3330",
+      "Website URL": "https://www.galldon.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 627ms\n\nOutdated Patterns:\n- <center> tags (use CSS instead)\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Ironfish Real Estate Melbourne",
+      "Location": "Level 4/152 Elizabeth St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 8842 3001",
+      "Website URL": "https://www.ironfishrealestate.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 605ms\n\nOutdated Patterns:\n- <center> tags (use CSS instead)\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Re-define Real Estate",
+      "Location": "Level 24/570 Bourke St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9000 0678",
+      "Website URL": "https://www.re-define.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 10003ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (122 found)\n- Flash content (outdated)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Ray White Southbank | Melbourne City",
+      "Location": "273 City Rd, Southbank VIC 3006, Australia",
+      "Phone": "+61 3 8102 0200",
+      "Website URL": "https://raywhitesouthbank.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 0\nLoad Time: 2013ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (18 found)\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Melbourne Boutique Property",
+      "Location": "Herald Sun, Building 42/60 Flinders St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 418 924 324",
+      "Website URL": "https://www.melbourneboutiqueproperty.com/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 1\nLoad Time: 10010ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- Lots of inline styles (32 found)\n- Missing mobile viewport meta tag"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Forge Real Estate",
+      "Location": "G/377 Little Lonsdale St, Melbourne VIC 3000, Australia",
+      "Phone": "+61 3 9100 3633",
+      "Website URL": "https://www.forgeproperty.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__NO__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 4\nLoad Time: 10000ms\n\nOutdated Patterns:\n- noscript tag (outdated pattern)\n- Lots of inline styles (154 found)"
+    }
+  },
+  {
+    "properties": {
+      "Business Name": "Real Estate of Melbourne",
+      "Location": "Commercial Shop, 1/105 Hoddle St, Collingwood VIC 3066, Australia",
+      "Phone": "+61 3 8598 8333",
+      "Website URL": "https://www.realestateofmelbourne.com.au/",
+      "Mobile Responsive": "__YES__",
+      "Loads Properly": "__YES__",
+      "Niche": "Retail",
+      "Status": "Discovered",
+      "Design Quality (Your Assessment)": "Needs Review",
+      "Notes": "Broken Elements: 1\nLoad Time: 4698ms\n\nOutdated Patterns:\n- jQuery 1.x (outdated)\n- noscript tag (outdated pattern)\n- Lots of inline styles (64 found)"
+    }
+  }
+]
