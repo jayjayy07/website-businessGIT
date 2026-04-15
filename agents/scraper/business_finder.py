@@ -1,7 +1,7 @@
 import requests
 from typing import List, Dict, Optional
 from urllib.parse import quote
-import json
+from datetime import datetime
 
 def search_businesses_serpapi(query: str, location: str = "Melbourne", count: int = 15, api_key: str = "") -> List[Dict]:
     """
@@ -29,6 +29,8 @@ def search_businesses_serpapi(query: str, location: str = "Melbourne", count: in
 
     try:
         response = requests.get("https://serpapi.com/search", params=params, timeout=10)
+        if response.status_code != 200:
+            raise Exception(f"SerpAPI error {response.status_code}: {response.text}")
         data = response.json()
 
         businesses = []
@@ -102,7 +104,7 @@ def enrich_business_data(business: Dict) -> Dict:
     Returns updated business dict.
     """
     # Placeholder for future enrichment
-    business["discovered_at"] = "2026-04-15"
+    business["discovered_at"] = datetime.now().isoformat()
     business["has_website"] = bool(business.get("website_url"))
 
     return business
