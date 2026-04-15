@@ -1,0 +1,22 @@
+{
+  "search": {
+    "location": "Melbourne, Australia",
+    "default_niche": null,
+    "default_count": 15,
+    "search_radius_km": 10
+  },
+  "playwright": {
+    "timeout_ms": 10000,
+    "mobile_width": 375,
+    "mobile_height": 667,
+    "desktop_width": 1200,
+    "desktop_height": 800
+  },
+  "notion": {
+    "database_id": "YOUR_NOTION_DATABASE_ID"
+  },
+  "api": {
+    "serpapi_key": "YOUR_SERPAPI_KEY",
+    "anthropic_key": "YOUR_ANTHROPIC_KEY"
+  }
+}
