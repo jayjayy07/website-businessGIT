@@ -106,9 +106,9 @@ async def main():
 
     # Save to JSON file
     save_result = notion_client.save_batch()
-    print(f"\n✅ Done! Saved {len(analyzed_leads)} leads to discovered_leads.json")
+    print(f"\n[DONE] Saved {len(analyzed_leads)} leads to discovered_leads.json")
     print(f"   File: {save_result.get('file', 'discovered_leads.json')}")
-    print("\n⏭️  Next: Share the discovered_leads.json file to upload to Notion.")
+    print("\n[NEXT] Share the discovered_leads.json file to upload to Notion.")
 
 if __name__ == "__main__":
     asyncio.run(main())
