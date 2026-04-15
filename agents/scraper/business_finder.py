@@ -5,25 +5,23 @@ from datetime import datetime
 
 def search_businesses_serpapi(query: str, location: str = "Melbourne", count: int = 15, api_key: str = "") -> List[Dict]:
     """
-    Search for businesses using SerpAPI Google Maps.
+    Search for actual businesses using SerpAPI Google Maps.
 
     Args:
-        query: Search query (e.g., "plumbing", "cafes", "hair salon")
+        query: Search query (e.g., "car detailing", "hairdresser", "interior design")
         location: Location (e.g., "Melbourne, Australia")
         count: Number of results wanted (approximate)
         api_key: SerpAPI key
 
     Returns:
-        List of business dicts with: name, address, phone, website, type, rating
+        List of business dicts with: business_name, location, phone, website_url, type, rating
     """
     if not api_key:
         raise ValueError("SerpAPI key required")
 
-    search_query = f"{query} in {location}"
-
     params = {
-        "q": search_query,
-        "type": "search",
+        "q": f"{query} {location}",
+        "engine": "google_maps",  # Critical: search Google Maps for actual business websites
         "api_key": api_key
     }
 
@@ -35,9 +33,14 @@ def search_businesses_serpapi(query: str, location: str = "Melbourne", count: in
 
         businesses = []
 
-        # Extract from local results
-        if "local_results" in data:
-            for result in data["local_results"][:count]:
+        # Check for errors in response
+        if "error" in data:
+            raise Exception(f"SerpAPI error: {data['error']}")
+
+        # Extract from local results (Google Maps returns actual business listings)
+        local_results = data.get("local_results", [])
+        if local_results and isinstance(local_results, list):
+            for result in local_results[:count]:
                 business = {
                     "business_name": result.get("title", ""),
                     "location": result.get("address", ""),
@@ -48,11 +51,17 @@ def search_businesses_serpapi(query: str, location: str = "Melbourne", count: in
                     "type": query  # Niche/category
                 }
                 businesses.append(business)
+        else:
+            # No local results found - return empty instead of falling back to articles
+            print(f"No local results found for '{query}' in {location}")
+            return []
 
         return businesses
 
     except Exception as e:
+        import traceback
         print(f"Error searching businesses: {e}")
+        traceback.print_exc()
         return []
 
 def search_businesses_web(query: str, location: str = "Melbourne", count: int = 15) -> List[Dict]:
