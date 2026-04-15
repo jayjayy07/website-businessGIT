@@ -1,6 +1,7 @@
 import asyncio
 import time
 import base64
+import requests
 from pathlib import Path
 from typing import Optional, Dict, List
 from playwright.async_api import async_playwright
@@ -72,9 +73,12 @@ async def analyze_website(url: str, config: Dict = None) -> Dict:
                 try:
                     src = await img.get_attribute("src")
                     if src:
-                        # Basic check: does src exist?
-                        response = await desktop_page.request.head(src, timeout=3000)
-                        if response.status >= 400:
+                        # Use requests library for HEAD check
+                        try:
+                            r = requests.head(src, timeout=3, allow_redirects=True)
+                            if r.status_code >= 400:
+                                broken += 1
+                        except:
                             broken += 1
                 except:
                     broken += 1
@@ -90,8 +94,20 @@ async def analyze_website(url: str, config: Dict = None) -> Dict:
 
             try:
                 await mobile_page.goto(url, wait_until="networkidle", timeout=config["timeout_ms"])
-                # If mobile loads and desktop loaded, assume responsive
-                result["mobile_responsive"] = "yes"
+
+                # Test actual responsiveness by comparing rendered widths
+                desktop_computed_width = await desktop_page.evaluate("document.body.offsetWidth")
+                mobile_computed_width = await mobile_page.evaluate("document.body.offsetWidth")
+
+                # If layout adapts to viewport (computed width close to target), it's responsive
+                desktop_width = config["desktop_width"]
+                mobile_width = config["mobile_width"]
+
+                if abs(desktop_computed_width - desktop_width) < 50 and \
+                   abs(mobile_computed_width - mobile_width) < 50:
+                    result["mobile_responsive"] = "yes"
+                else:
+                    result["mobile_responsive"] = "no"
             except Exception as e:
                 result["mobile_responsive"] = "no"
 
@@ -139,7 +155,7 @@ def extract_outdated_patterns(html: str) -> List[str]:
     if "<table>" in html and "layout" in html.lower():
         patterns.append("Table-based layout (very outdated)")
 
-    if "<meta name='viewport'" not in html:
+    if "<meta name='viewport'" not in html and '<meta name="viewport"' not in html:
         patterns.append("Missing mobile viewport meta tag")
 
     return patterns

@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BON Hair Salon — Surrey Hills. Expert hair styling, colour, and treatments. Book your appointment online.">
+  <title>BON Hair Salon — Surrey Hills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #F8F6F2;
+      --text:    #2A2A2A;
+      --accent:  #E8DDD0;
+      --muted:   #8A8580;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Mobile hero scroll lock — added/removed by JS, never touches desktop */
+    body.hero-locking { overflow: hidden; touch-action: none; }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      transition: background 300ms ease, backdrop-filter 300ms ease, box-shadow 300ms ease;
+    }
+
+    nav.scrolled {
+      background: var(--bg);
+      box-shadow: 0 1px 0 rgba(42,42,42,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 300ms ease;
+    }
+    nav.scrolled .nav-logo { color: var(--text); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 200ms ease;
+    }
+    .nav-links a:hover { color: var(--white); }
+    nav.scrolled .nav-links a { color: var(--muted); }
+    nav.scrolled .nav-links a:hover { color: var(--text); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white);
+      transition: background 300ms ease;
+    }
+    nav.scrolled .nav-toggle span { background: var(--text); }
+
+    /* ── MOBILE MENU ─────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--bg);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 200ms ease;
+    }
+    .mobile-menu a:hover { color: var(--muted); }
+
+    .mobile-menu-close {
+      position: absolute;
+      top: 22px; right: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text);
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100dvh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #2A2A2A;
+    }
+
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      background-image: url('Images/background image.jpg?v=2');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .hero-video-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      /* Final resting size — card is always rendered at this resolution */
+      width: min(66vw, 50vh);
+      height: min(88vw, 65vh);
+      z-index: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #2A2A2A;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 110%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transform: translateZ(0);
+    }
+
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero-text-wrapper {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+      gap: 10px;
+    }
+
+    .hero-split-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .hero-title-word {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(40px, 8vw, 88px);
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .hero-korean {
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 15px 40px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 250ms ease, border-color 250ms ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.9);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.4);
+      pointer-events: none;
+    }
+
+    .scroll-hint svg {
+      width: 18px;
+      height: 18px;
+      animation: nudge 2.4s ease-in-out infinite;
+    }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(7px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-hint svg { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ── HERO TESTIMONIALS ───────────────────────── */
+    @keyframes tcol-scroll {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-50%); }
+    }
+
+    .hero-testimonials {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      overflow: hidden;
+    }
+
+    .tcol {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 220px;
+      display: block;
+      overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 68%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 68%, transparent 100%);
+    }
+
+    .tcol-track {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 10px; /* matches gap — keeps loop seamless */
+      animation: tcol-scroll 18s linear infinite;
+      animation-delay: -6s;
+    }
+    .tcol-track--slow { animation-duration: 24s; animation-delay: -12s; }
+    .tcol-track--fast { animation-duration: 14s; animation-delay: -2s; }
+
+    .tcol-behind {
+      z-index: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+    }
+
+    .tcol-left {
+      z-index: 2;
+      right: calc(50% + min(31vw, 23vh) + 20px);
+    }
+    .tcol-right {
+      z-index: 2;
+      left: calc(50% + min(31vw, 23vh) + 20px);
+    }
+
+    .tcard {
+      background: rgba(248, 246, 242, 0.07);
+      border: 1px solid rgba(248, 246, 242, 0.12);
+      border-radius: 16px;
+      padding: 20px 22px;
+      width: 100%;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .tcard p {
+      font-family: 'Jost', sans-serif;
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(248, 246, 242, 0.75);
+      margin-bottom: 12px;
+    }
+    .tcard span {
+      font-family: 'Jost', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 246, 242, 0.4);
+    }
+
+    @media (max-width: 1100px) {
+      .tcol-left, .tcol-right { display: none; }
+    }
+    @media (max-width: 767px) {
+      .hero-testimonials { display: block; }
+      .tcol-behind { z-index: 3; width: 75vw; max-width: 280px; }
+    }
+
+    /* ── SHARED SECTION STYLES ───────────────────── */
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .heading {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    /* ── ABOUT ───────────────────────────────────── */
+    #about {
+      background: var(--bg);
+      padding: 120px 52px;
+    }
+
+    .about-tagline {
+      font-size: clamp(38px, 5.5vw, 68px);
+      line-height: 1.08;
+      margin: 20px 0 56px;
+    }
+
+    .about-body {
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .about-body p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ── WORK CAROUSEL ───────────────────────────── */
+    #work {
+      background: var(--text);
+      padding: 100px 0 120px;
+    }
+
+    #work .section-inner {
+      padding: 0 52px;
+      margin-bottom: 60px;
+    }
+
+    #work .label { color: rgba(255,255,255,0.35); }
+    #work .heading { color: var(--white); }
+
+    .carousel-wrapper {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-stage {
+      width: 100%;
+      height: 100%;
+      perspective: 900px;
+      perspective-origin: 50% 50%;
+      position: relative;
+      overflow: visible;
+    }
+
+    .carousel-track {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      transform-style: preserve-3d;
+      transition: transform 2200ms linear;
+    }
+
+    .work-photo {
+      position: absolute;
+      width: 200px;
+      height: 267px;
+      left: 50%;
+      top: 50%;
+      margin-left: -100px;
+      margin-top: -133px;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 500ms ease, transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .work-photo.is-active {
+      box-shadow:
+        0 4px 12px rgba(0,0,0,0.30),
+        0 16px 48px rgba(0,0,0,0.40),
+        0 32px 80px rgba(0,0,0,0.25);
+    }
+
+    .work-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.08);
+      filter: brightness(0.55) saturate(0.70);
+      transition: filter 600ms ease;
+    }
+
+    .work-photo.is-active img {
+      filter: brightness(1) saturate(1);
+    }
+
+    .work-photo-label {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      pointer-events: none;
+      transform: translateZ(2px);  /* lifts label into own layer, prevents 3D clipping glitch */
+      z-index: 1;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+    .carousel-btn:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.35);
+      color: var(--white);
+    }
+    .carousel-btn svg { width: 18px; height: 18px; }
+    .carousel-btn--prev { left: 40px; }
+    .carousel-btn--next { right: 40px; }
+
+    /* ── SERVICES ────────────────────────────────── */
+    #services { padding: 100px 52px; }
+
+    .services-lead {
+      max-width: 480px;
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 24px 0 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--accent);
+    }
+
+    .svc {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .svc:nth-child(odd)  { padding-right: 52px; border-right: 1px solid var(--accent); }
+    .svc:nth-child(even) { padding-left: 52px; }
+
+    .svc-name {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 21px;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .svc-tiers { display: flex; flex-direction: column; gap: 7px; }
+
+    .svc-tier {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .svc-tier-label { color: var(--muted); }
+    .svc-tier-price { font-weight: 500; }
+
+    .services-note {
+      margin-top: 36px;
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── TEAM ────────────────────────────────────── */
+    #team {
+      background: var(--accent);
+      padding: 100px 52px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px;
+      max-width: 600px;
+      margin-top: 52px;
+    }
+
+    .team-member {}
+
+    .team-initial {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bodoni Moda', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .team-name {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 5px;
+    }
+
+    .team-role {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .team-member--featured {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      grid-column: 1 / -1;
+    }
+
+    .team-member--featured .team-initial {
+      flex-shrink: 0;
+    }
+
+    .team-bio {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-top: 14px;
+      max-width: 500px;
+    }
+
+    .team-lang {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 3px 10px;
+      margin-top: 10px;
+    }
+
+    /* ── BOOK CTA ────────────────────────────────── */
+    #book {
+      background: var(--text);
+      padding: 130px 52px;
+      text-align: center;
+    }
+
+    #book .label { color: rgba(255,255,255,0.35); }
+
+    .book-heading {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(36px, 6vw, 62px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.15;
+      max-width: 680px;
+      margin: 20px auto 48px;
+    }
+
+    .btn-solid {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: var(--bg);
+      padding: 17px 52px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 250ms ease;
+    }
+    .btn-solid:hover { background: var(--accent); }
+
+    /* ── FIND US ─────────────────────────────────── */
+    #find-us {
+      padding: 100px 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    #find-us .heading { margin-bottom: 44px; }
+
+    .find-detail { margin-bottom: 36px; }
+
+    .find-detail-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .find-detail-value {
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .hours-table { width: 100%; border-collapse: collapse; }
+
+    .hours-table tr td {
+      font-size: 15px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .hours-table tr:last-child td { border-bottom: none; }
+    .hours-table td:last-child { text-align: right; color: var(--muted); }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 32px;
+      transition: color 200ms ease;
+    }
+    .ig-link:hover { color: var(--muted); }
+    .ig-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .map-placeholder {
+      background: var(--accent);
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-placeholder p {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      padding: 28px 52px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 200ms ease;
+    }
+    footer a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 1024px) {
+      nav, #work, #services, #team, #book, #find-us, footer {
+        padding-left: 36px;
+        padding-right: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      #work, #services, #team, #book { padding: 72px 24px; }
+
+      #find-us {
+        padding: 72px 24px;
+        grid-template-columns: 1fr;
+        gap: 52px;
+      }
+
+      footer { padding: 24px; }
+
+      #work { padding: 72px 0 80px; }
+      #work .section-inner { padding: 0 24px; margin-bottom: 40px; }
+      .carousel-wrapper { height: 300px; }
+      .work-photo { width: 150px; height: 200px; margin-left: -75px; margin-top: -100px; }
+      .carousel-btn--prev { left: 12px; }
+      .carousel-btn--next { right: 12px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .svc:nth-child(odd)  { padding-right: 0; border-right: none; }
+      .svc:nth-child(even) { padding-left: 0; }
+
+      .team-grid { max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="BON Hair Salon — home">BON</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#find-us">Find Us</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <a href="#about"    class="mobile-link">About</a>
+    <a href="#work"     class="mobile-link">Our Work</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#team"     class="mobile-link">Team</a>
+    <a href="#find-us"  class="mobile-link">Find Us</a>
+    <a href="#book"     class="mobile-link">Book</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Welcome to BON Hair Salon">
+    <div class="hero-bg-image" id="heroBgImage"></div>
+
+    <div class="hero-video-container" id="heroVideoContainer">
+      <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" poster="Images/cutting hair photo.jpg">
+        <source src="Images/Cutting hair video improved.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay" id="heroVideoOverlay"></div>
+    </div>
+
+    <div class="hero-text-wrapper">
+      <div class="hero-split-row">
+        <h1 class="hero-title-word" id="heroWordLeft">BON</h1>
+        <h1 class="hero-title-word" id="heroWordRight">HAIR SALON</h1>
+      </div>
+      <p class="hero-korean" id="heroKorean">본 헤어</p>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+
+    <div class="hero-testimonials" id="heroTestimonials" aria-hidden="true">
+      <!-- Behind the video -->
+      <div class="tcol tcol-behind">
+        <div class="tcol-track">
+          <div class="tcard"><p>"Sunny transformed my hair completely. The colour is exactly what I envisioned."</p><span>Emma R.</span></div>
+          <div class="tcard"><p>"Best keratin treatment I've ever had. My hair is so smooth and manageable."</p><span>Sophie T.</span></div>
+          <div class="tcard"><p>"I always leave BON feeling like a million dollars. Jiwon is incredible."</p><span>Mia K.</span></div>
+          <div class="tcard"><p>"The perm Sunny gave me is stunning. Perfect shape and so healthy-looking."</p><span>Jessica L.</span></div>
+          <div class="tcard"><p>"BON is the only salon I trust for bleach. Always gorgeous results."</p><span>Chloe W.</span></div>
+          <div class="tcard"><p>"I came in with damaged hair and left with the healthiest colour I've ever had."</p><span>Mei L.</span></div>
+          <div class="tcard"><p>"The attention to detail here is unmatched. Every visit feels like a luxury."</p><span>Hana J.</span></div>
+          <div class="tcard"><p>"Sunny is an artist. She completely understood the vibe I was going for."</p><span>Priya N.</span></div>
+          <div class="tcard"><p>"Finally found a salon that gets Asian hair. My cut is perfect every single time."</p><span>Min Y.</span></div>
+          <div class="tcard"><p>"The blow dry alone is worth the trip. I get compliments all week."</p><span>Olivia S.</span></div>
+          <!-- duplicate set -->
+          <div class="tcard"><p>"Sunny transformed my hair completely. The colour is exactly what I envisioned."</p><span>Emma R.</span></div>
+          <div class="tcard"><p>"Best keratin treatment I've ever had. My hair is so smooth and manageable."</p><span>Sophie T.</span></div>
+          <div class="tcard"><p>"I always leave BON feeling like a million dollars. Jiwon is incredible."</p><span>Mia K.</span></div>
+          <div class="tcard"><p>"The perm Sunny gave me is stunning. Perfect shape and so healthy-looking."</p><span>Jessica L.</span></div>
+          <div class="tcard"><p>"BON is the only salon I trust for bleach. Always gorgeous results."</p><span>Chloe W.</span></div>
+          <div class="tcard"><p>"I came in with damaged hair and left with the healthiest colour I've ever had."</p><span>Mei L.</span></div>
+          <div class="tcard"><p>"The attention to detail here is unmatched. Every visit feels like a luxury."</p><span>Hana J.</span></div>
+          <div class="tcard"><p>"Sunny is an artist. She completely understood the vibe I was going for."</p><span>Priya N.</span></div>
+          <div class="tcard"><p>"Finally found a salon that gets Asian hair. My cut is perfect every single time."</p><span>Min Y.</span></div>
+          <div class="tcard"><p>"The blow dry alone is worth the trip. I get compliments all week."</p><span>Olivia S.</span></div>
+        </div>
+      </div>
+
+      <!-- Left of video -->
+      <div class="tcol tcol-left">
+        <div class="tcol-track tcol-track--slow">
+          <div class="tcard"><p>"Worth every penny. My hair has never looked this healthy."</p><span>Grace H.</span></div>
+          <div class="tcard"><p>"Sunny really listens. She understood exactly what I wanted."</p><span>Lena O.</span></div>
+          <div class="tcard"><p>"The scalp treatment was a game changer. I'm a client for life."</p><span>Yuna S.</span></div>
+          <div class="tcard"><p>"Absolutely love my balayage. The colour is so natural and dimensional."</p><span>Anna P.</span></div>
+          <div class="tcard"><p>"BON has such a warm, calm atmosphere. A complete treat."</p><span>Rachel M.</span></div>
+          <div class="tcard"><p>"My hair used to break constantly. After treatment at BON it's completely transformed."</p><span>Ji W.</span></div>
+          <div class="tcard"><p>"Jiwon gave me the most beautiful curtain bangs. I've never felt more confident."</p><span>Zoe C.</span></div>
+          <div class="tcard"><p>"Booked in for a trim and left with the best haircut of my life."</p><span>Freya B.</span></div>
+          <div class="tcard"><p>"Sunny's colour knowledge is exceptional. She matched my vision perfectly."</p><span>Diana K.</span></div>
+          <div class="tcard"><p>"Such a peaceful, considered experience. This is what a hair appointment should feel like."</p><span>Soo Y.</span></div>
+          <!-- duplicate set -->
+          <div class="tcard"><p>"Worth every penny. My hair has never looked this healthy."</p><span>Grace H.</span></div>
+          <div class="tcard"><p>"Sunny really listens. She understood exactly what I wanted."</p><span>Lena O.</span></div>
+          <div class="tcard"><p>"The scalp treatment was a game changer. I'm a client for life."</p><span>Yuna S.</span></div>
+          <div class="tcard"><p>"Absolutely love my balayage. The colour is so natural and dimensional."</p><span>Anna P.</span></div>
+          <div class="tcard"><p>"BON has such a warm, calm atmosphere. A complete treat."</p><span>Rachel M.</span></div>
+          <div class="tcard"><p>"My hair used to break constantly. After treatment at BON it's completely transformed."</p><span>Ji W.</span></div>
+          <div class="tcard"><p>"Jiwon gave me the most beautiful curtain bangs. I've never felt more confident."</p><span>Zoe C.</span></div>
+          <div class="tcard"><p>"Booked in for a trim and left with the best haircut of my life."</p><span>Freya B.</span></div>
+          <div class="tcard"><p>"Sunny's colour knowledge is exceptional. She matched my vision perfectly."</p><span>Diana K.</span></div>
+          <div class="tcard"><p>"Such a peaceful, considered experience. This is what a hair appointment should feel like."</p><span>Soo Y.</span></div>
+        </div>
+      </div>
+
+      <!-- Right of video -->
+      <div class="tcol tcol-right">
+        <div class="tcol-track tcol-track--fast">
+          <div class="tcard"><p>"My blow dry lasted days. Seriously the best in Surrey Hills."</p><span>Kate B.</span></div>
+          <div class="tcard"><p>"Jiwon's colour work is exceptional. So precise and vibrant."</p><span>Naomi F.</span></div>
+          <div class="tcard"><p>"First time at BON and I'm never going anywhere else."</p><span>Clara V.</span></div>
+          <div class="tcard"><p>"My hair feels like silk after the treatment. Highly recommend."</p><span>Isabelle D.</span></div>
+          <div class="tcard"><p>"Sunny's expertise really shows. Professional and creative."</p><span>Tara J.</span></div>
+          <div class="tcard"><p>"The best investment I've made in my hair. Results last so much longer than anywhere else."</p><span>Rina H.</span></div>
+          <div class="tcard"><p>"Came in with a vague idea and Sunny turned it into something even better."</p><span>Ellie M.</span></div>
+          <div class="tcard"><p>"I've been going to BON for two years and every visit is flawless."</p><span>Lucy T.</span></div>
+          <div class="tcard"><p>"The keratin treatment Jiwon did completely changed my morning routine."</p><span>Aiko R.</span></div>
+          <div class="tcard"><p>"Genuinely the most talented team I've ever had work on my hair."</p><span>Vera S.</span></div>
+          <!-- duplicate set -->
+          <div class="tcard"><p>"My blow dry lasted days. Seriously the best in Surrey Hills."</p><span>Kate B.</span></div>
+          <div class="tcard"><p>"Jiwon's colour work is exceptional. So precise and vibrant."</p><span>Naomi F.</span></div>
+          <div class="tcard"><p>"First time at BON and I'm never going anywhere else."</p><span>Clara V.</span></div>
+          <div class="tcard"><p>"My hair feels like silk after the treatment. Highly recommend."</p><span>Isabelle D.</span></div>
+          <div class="tcard"><p>"Sunny's expertise really shows. Professional and creative."</p><span>Tara J.</span></div>
+          <div class="tcard"><p>"The best investment I've made in my hair. Results last so much longer than anywhere else."</p><span>Rina H.</span></div>
+          <div class="tcard"><p>"Came in with a vague idea and Sunny turned it into something even better."</p><span>Ellie M.</span></div>
+          <div class="tcard"><p>"I've been going to BON for two years and every visit is flawless."</p><span>Lucy T.</span></div>
+          <div class="tcard"><p>"The keratin treatment Jiwon did completely changed my morning routine."</p><span>Aiko R.</span></div>
+          <div class="tcard"><p>"Genuinely the most talented team I've ever had work on my hair."</p><span>Vera S.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-label="About Bon Hair Salon">
+    <div class="section-inner">
+      <p class="label">Est. 2018 · Surrey Hills, Melbourne</p>
+      <h2 class="heading about-tagline">Great Hair,<br>Great Day,<br>Every Day.</h2>
+      <div class="about-body">
+        <p>Welcome to Bon Hair Salon, your local destination for trendy Korean hairstyles in Melbourne since 2018. Meet Sunny, our experienced director with over 15 years in the industry, dedicated to bringing out your natural beauty effortlessly.</p>
+        <p>At Bon Hair, we pride ourselves on our warm, welcoming atmosphere and personalized service. From the moment you step in, you'll feel like part of our family. Whether you're seeking a fresh new look or expert advice on maintaining your current style, Sunny and our friendly team are here to help.</p>
+        <p>Our salon has earned a glowing 5-star reputation on Google Reviews thanks to our commitment to customer satisfaction. Come experience the difference at Bon Hair, where stylish hair and exceptional service go hand in hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR WORK -->
+  <section id="work" aria-label="Our work portfolio">
+    <div class="section-inner">
+      <p class="label">Selected Work</p>
+      <h2 class="heading">The Work</h2>
+    </div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-stage">
+        <div class="carousel-track" id="carouselTrack" role="list" aria-label="Hair styling portfolio">
+          <div class="work-photo" role="listitem"><img src="Images/2025-09-05 (1).webp" alt="Sleek black layered hair styling" loading="lazy"><span class="work-photo-label">Layered Cut</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/2025-08-14 (1).webp" alt="Silver ash ombre colour treatment" loading="lazy"><span class="work-photo-label">Ash Ombré</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/2025-08-14 (2).webp" alt="Dark wavy hair with soft highlights" loading="lazy"><span class="work-photo-label">Highlights</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/2025-08-14 (3).webp" alt="Blowout styling result at BON Hair Salon" loading="lazy"><span class="work-photo-label">Blowout</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/2025-08-14 (4).webp" alt="Colour treatment result at BON Hair Salon" loading="lazy"><span class="work-photo-label">Colour</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/2025-08-14.webp" alt="Long dark wavy hair styling" loading="lazy"><span class="work-photo-label">Wavy Styling</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/2025-09-05.jpg" alt="Warm blonde balayage styling" loading="lazy"><span class="work-photo-label">Balayage</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/2025-03-10.webp" alt="Hair treatment result at BON Hair Salon" loading="lazy"><span class="work-photo-label">Treatment</span></div>
+          <div class="work-photo" role="listitem"><img src="Images/replacement photo.webp" alt="Perm styling result at BON Hair Salon" loading="lazy"><span class="work-photo-label">Perm</span></div>
+        </div>
+      </div>
+
+      <button class="carousel-btn carousel-btn--prev" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="carousel-btn carousel-btn--next" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-label="Services and pricing">
+    <div class="section-inner">
+      <p class="label">The Menu</p>
+      <h2 class="heading">Services</h2>
+      <p class="services-lead">Each visit is shaped around your hair, your texture, your vision. Prices below are a guide — reach out for a personalised quote.</p>
+      <div class="services-grid" role="list">
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Haircut</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">Short</span><span class="svc-tier-price">From $80</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Medium</span><span class="svc-tier-price">From $95</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Long</span><span class="svc-tier-price">From $110</span></div>
+          </div>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Permanent Colour</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">Short</span><span class="svc-tier-price">From $150</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Medium</span><span class="svc-tier-price">From $180</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Long</span><span class="svc-tier-price">From $210</span></div>
+          </div>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Bleach</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">Short</span><span class="svc-tier-price">From $180</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Medium</span><span class="svc-tier-price">From $220</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Long</span><span class="svc-tier-price">From $260</span></div>
+          </div>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Keratin Treatment</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">Short</span><span class="svc-tier-price">From $200</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Medium</span><span class="svc-tier-price">From $250</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Long</span><span class="svc-tier-price">From $300</span></div>
+          </div>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Perm</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">Short</span><span class="svc-tier-price">From $160</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Medium</span><span class="svc-tier-price">From $200</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Long</span><span class="svc-tier-price">From $240</span></div>
+          </div>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Blow Dry</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">Short</span><span class="svc-tier-price">From $60</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Medium</span><span class="svc-tier-price">From $75</span></div>
+            <div class="svc-tier"><span class="svc-tier-label">Long</span><span class="svc-tier-price">From $90</span></div>
+          </div>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Hair Treatment</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">All lengths</span><span class="svc-tier-price">From $80</span></div>
+          </div>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3 class="svc-name">Scalp Treatment</h3>
+          <div class="svc-tiers">
+            <div class="svc-tier"><span class="svc-tier-label">All lengths</span><span class="svc-tier-price">From $90</span></div>
+          </div>
+        </div>
+
+      </div>
+      <p class="services-note">Final pricing confirmed at consultation.</p>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" aria-label="Meet our team">
+    <div class="section-inner">
+      <p class="label">The People Behind the Work</p>
+      <h2 class="heading">The Team</h2>
+      <div class="team-grid">
+        <div class="team-member team-member--featured">
+          <div class="team-initial" aria-hidden="true">S</div>
+          <div>
+            <p class="team-name">Sunny</p>
+            <p class="team-role">Director Stylist</p>
+            <span class="team-lang">Korean · English</span>
+            <p class="team-bio">Meet Sunny, our dedicated director and master hairdresser at Bon Hair. With over 15 years of experience in the industry, Sunny specialises in creating stunning Korean-inspired hairstyles that enhance natural beauty. Her friendly demeanour and expert touch ensure every visit to our salon is a personalised and enjoyable experience. Trust Sunny to bring out your best look with passion and precision.</p>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="team-initial" aria-hidden="true">J</div>
+          <p class="team-name">Jiwon Park</p>
+          <p class="team-role">Stylist</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK CTA -->
+  <section id="book" aria-label="Book an appointment">
+    <div class="section-inner">
+      <p class="label">Ready?</p>
+      <p class="book-heading">Your best hair. One appointment away.</p>
+      <a href="https://bonhairsalon.gettimely.com" class="btn-solid" target="_blank" rel="noopener noreferrer">
+        Book Now
+      </a>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section id="find-us" aria-label="Location and opening hours">
+    <div class="find-us-info">
+      <p class="label">Visit Us</p>
+      <h2 class="heading">Find Us</h2>
+
+      <div class="find-detail">
+        <p class="find-detail-label">Address</p>
+        <p class="find-detail-value">Surrey Hills, VIC<br>Australia</p>
+      </div>
+
+      <div class="find-detail">
+        <p class="find-detail-label">Opening Hours</p>
+        <table class="hours-table" aria-label="Opening hours">
+          <tbody>
+            <tr><td>Tuesday – Saturday</td><td>10:00 am – 6:00 pm</td></tr>
+            <tr><td>Sunday – Monday</td><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <a href="https://www.instagram.com/bonhairsalon" class="ig-link" target="_blank" rel="noopener noreferrer" aria-label="Follow BON Hair Salon on Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        @bonhairsalon
+      </a>
+    </div>
+
+    <div class="map-placeholder" role="img" aria-label="Salon location: Surrey Hills, VIC">
+      <p>Surrey Hills, VIC</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 BON Hair Salon &nbsp;·&nbsp; Surrey Hills &nbsp;·&nbsp;
+      <a href="https://bonhairsalon.gettimely.com" target="_blank" rel="noopener noreferrer">Book Online</a>
+    </p>
+  </footer>
+
+  <script>
+    // ── Nav scroll behaviour
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── Mobile menu
+    const navToggle  = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose  = document.getElementById('menuClose');
+
+    navToggle.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      navToggle.setAttribute('aria-expanded', 'true');
+      menuClose.focus();
+    });
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.focus();
+    };
+
+    menuClose.addEventListener('click', closeMenu);
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+    // Close on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
+    });
+
+    // ── Hero scroll-expand interaction
+    (function () {
+      const heroBgImage        = document.getElementById('heroBgImage');
+      const heroVideoContainer = document.getElementById('heroVideoContainer');
+      const heroVideoOverlay   = document.getElementById('heroVideoOverlay');
+      const heroWordLeft       = document.getElementById('heroWordLeft');
+      const heroWordRight      = document.getElementById('heroWordRight');
+      const heroKorean         = document.getElementById('heroKorean');
+      const scrollHint         = document.getElementById('scrollHint');
+      const heroTestimonials   = document.getElementById('heroTestimonials');
+      const heroSection        = document.getElementById('hero');
+
+      let progress    = 0;
+      let expanded    = false;
+      let touchStartY = 0;
+      let isMobile    = window.innerWidth < 768;
+
+      window.addEventListener('resize', () => { isMobile = window.innerWidth < 768; });
+
+      let rafId = null;
+
+      function update() {
+        const p  = progress;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        // Background fades out
+        heroBgImage.style.opacity = 1 - p;
+
+        // Scale card from small portrait → final CSS size (no width/height reflow)
+        // Card is always rendered at full final resolution — no pixelation
+        const finalW = heroVideoContainer.offsetWidth;
+        const finalH = heroVideoContainer.offsetHeight;
+        const startW = isMobile ? Math.min(260, vw * 0.70) : Math.min(340, vw * 0.26);
+        const startH = startW * 1.5;
+        const startScale = Math.min(startW / finalW, startH / finalH);
+        const s = startScale + p * (1 - startScale);
+        // Compensate border-radius so it looks consistent at any scale; keep 16px at full zoom
+        const r = Math.max(16 / s * (1 - p), 0) + 16 * p;
+        heroVideoContainer.style.transform    = `translate(-50%, -50%) scale(${s})`;
+        heroVideoContainer.style.borderRadius = r + 'px';
+
+        // Video overlay fades as card expands
+        heroVideoOverlay.style.opacity = Math.max(0.4 - p * 0.4, 0);
+
+        // Text slides apart and fades
+        const tx          = p * (isMobile ? 180 : 150);
+        const textOpacity = Math.max(1 - p * 1.8, 0);
+        heroWordLeft.style.transform  = `translateX(-${tx}vw)`;
+        heroWordRight.style.transform = `translateX(${tx}vw)`;
+        heroKorean.style.transform    = `translateX(-${tx * 0.6}vw)`;
+        heroWordLeft.style.opacity    = textOpacity;
+        heroWordRight.style.opacity   = textOpacity;
+        heroKorean.style.opacity      = textOpacity;
+
+        // Scroll hint fades early
+        scrollHint.style.opacity = Math.max(1 - p * 3, 0);
+
+        // Testimonials fade in during final stage of zoom
+        heroTestimonials.style.opacity = Math.max(0, (p - 0.65) / 0.35).toFixed(3);
+
+        rafId = null;
+      }
+
+      function scheduleUpdate() {
+        if (!rafId) rafId = requestAnimationFrame(update);
+      }
+
+      function handleWheel(e) {
+        if (expanded && e.deltaY < 0 && window.scrollY <= 5) {
+          expanded = false;
+          if (isMobile) document.body.classList.add('hero-locking');
+          e.preventDefault();
+        } else if (!expanded) {
+          e.preventDefault();
+          progress = Math.min(Math.max(progress + e.deltaY * 0.0009, 0), 1);
+          if (progress >= 1) {
+            expanded = true;
+            if (isMobile) document.body.classList.remove('hero-locking');
+          }
+          scheduleUpdate();
+        }
+      }
+
+      window.addEventListener('wheel', handleWheel, { passive: false });
+      // Mobile: CSS overflow lock instead of scrollTo(0,0) fighting
+      if (isMobile) document.body.classList.add('hero-locking');
+
+      // Mobile touch — scoped to #hero element (not window) to avoid browser scroll-hijack flag
+      heroSection.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      heroSection.addEventListener('touchmove', (e) => {
+        if (!touchStartY) return;
+        const deltaY = touchStartY - e.touches[0].clientY;
+        if (expanded && deltaY < -20 && window.scrollY <= 5) {
+          expanded = false;
+          if (isMobile) document.body.classList.add('hero-locking');
+          e.preventDefault();
+        } else if (!expanded) {
+          e.preventDefault();
+          progress = Math.min(Math.max(progress + deltaY * (deltaY < 0 ? 0.008 : 0.005), 0), 1);
+          if (progress >= 1) {
+            expanded = true;
+            if (isMobile) document.body.classList.remove('hero-locking');
+          }
+          scheduleUpdate();
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: false });
+
+      heroSection.addEventListener('touchend', () => { touchStartY = 0; });
+
+      update();
+    }());
+
+    // ── Work carousel
+    (function () {
+      const track = document.getElementById('carouselTrack');
+      if (!track) return;
+      const cards   = Array.from(track.querySelectorAll('.work-photo'));
+      const n       = cards.length;
+      const cardW   = cards[0].offsetWidth;
+      const gap     = 32; // px of space between adjacent cards
+      const radius  = Math.round((cardW + gap) / (2 * Math.sin(Math.PI / n)));
+      const step         = 360 / n;
+      const ACTIVE_SCALE = 1.05;
+      const IDLE_SCALE   = 0.92;
+      let current   = 0;  // unbounded — never wraps, so the ring never rewinds
+      let autoTimer = null;
+
+      cards.forEach((card, i) => {
+        card.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px) scale(${IDLE_SCALE})`;
+      });
+
+      function goTo(index) {
+        current = index;  // unbounded — let the angle accumulate indefinitely
+        track.style.transform = `rotateY(${-current * step}deg)`;
+        const visualIdx = ((current % n) + n) % n;
+        cards.forEach((card, i) => {
+          const isActive = i === visualIdx;
+          card.classList.toggle('is-active', isActive);
+          card.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px) scale(${isActive ? ACTIVE_SCALE : IDLE_SCALE})`;
+        });
+      }
+
+      // 9 cards × 2222ms ≈ 20 seconds per full revolution
+      // Always clears existing timer before starting — prevents leaked intervals
+      function startAuto() { clearInterval(autoTimer); autoTimer = setInterval(() => goTo(current + 1), 2222); }
+      function stopAuto()  { clearInterval(autoTimer); autoTimer = null; }
+
+      // Arrow clicks: step immediately and reset the countdown — no hover pause
+      document.querySelector('.carousel-btn--prev')
+        .addEventListener('click', () => { goTo(current - 1); startAuto(); });
+      document.querySelector('.carousel-btn--next')
+        .addEventListener('click', () => { goTo(current + 1); startAuto(); });
+
+      goTo(0);
+      startAuto();
+    }());
+  </script>
+
+</body>
+</html>
