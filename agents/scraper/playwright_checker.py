@@ -1,8 +1,6 @@
-import asyncio
 import time
 import base64
 import requests
-from pathlib import Path
 from typing import Optional, Dict, List
 from playwright.async_api import async_playwright
 
@@ -78,13 +76,11 @@ async def analyze_website(url: str, config: Dict = None) -> Dict:
                             r = requests.head(src, timeout=3, allow_redirects=True)
                             if r.status_code >= 400:
                                 broken += 1
-                        except:
+                        except Exception:
                             broken += 1
-                except:
+                except Exception:
                     broken += 1
             result["broken_elements"] = broken
-
-            await desktop_context.close()
 
             # Mobile analysis
             mobile_context = await browser.new_context(
@@ -94,8 +90,17 @@ async def analyze_website(url: str, config: Dict = None) -> Dict:
 
             try:
                 await mobile_page.goto(url, wait_until="networkidle", timeout=config["timeout_ms"])
+                result["mobile_responsive"] = "yes"
+            except Exception as e:
+                result["mobile_responsive"] = "no"
 
-                # Test actual responsiveness by comparing rendered widths
+            # Get mobile screenshot
+            mobile_screenshot = await mobile_page.screenshot()
+            result["screenshot_mobile"] = base64.b64encode(mobile_screenshot).decode()
+
+            # NOW check responsiveness by comparing rendered widths BEFORE closing contexts
+            # This must happen while both desktop_page and mobile_page are still open
+            try:
                 desktop_computed_width = await desktop_page.evaluate("document.body.offsetWidth")
                 mobile_computed_width = await mobile_page.evaluate("document.body.offsetWidth")
 
@@ -109,13 +114,11 @@ async def analyze_website(url: str, config: Dict = None) -> Dict:
                 else:
                     result["mobile_responsive"] = "no"
             except Exception as e:
-                result["mobile_responsive"] = "no"
+                pass  # Keep previous responsiveness result from page load attempt
 
-            # Get mobile screenshot
-            mobile_screenshot = await mobile_page.screenshot()
-            result["screenshot_mobile"] = base64.b64encode(mobile_screenshot).decode()
-
+            # NOW close contexts after all page evaluations are complete
             await mobile_context.close()
+            await desktop_context.close()
             await browser.close()
 
     except Exception as e:
