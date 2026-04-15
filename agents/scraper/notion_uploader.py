@@ -1,4 +1,3 @@
-import os
 import requests
 from typing import Dict, List, Optional
 from datetime import datetime
@@ -32,7 +31,7 @@ class NotionClient:
                   screenshot_mobile_b64, screenshot_desktop_b64, design_quality, status
 
         Returns:
-            Response from Notion API
+            Response from Notion API or error dict with error/error_type/status_code
         """
         properties = {
             "Business Name": {
@@ -89,19 +88,33 @@ class NotionClient:
             "properties": properties
         }
 
-        response = requests.post(
-            "https://api.notion.com/v1/pages",
-            headers=self.headers,
-            json=payload
-        )
+        response = None
+        try:
+            response = requests.post(
+                "https://api.notion.com/v1/pages",
+                headers=self.headers,
+                json=payload,
+                timeout=10
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {
+                "error": str(e),
+                "error_type": type(e).__name__,
+                "status_code": response.status_code if response else None
+            }
 
-        return response.json()
-
-def create_notion_database(token: str, parent_page_id: str) -> str:
+def create_notion_database(token: str, parent_page_id: str) -> Dict:
     """
     Create a new Notion database for leads.
 
-    Returns: Database ID
+    Args:
+        token: Notion integration token
+        parent_page_id: Parent page ID
+
+    Returns:
+        Dict with database ID or error info: {"id": "...", "error": "..."}
 
     Note: This is a reference implementation. In practice, you may want to
     create this manually via Notion UI and just pass the database ID.
@@ -166,11 +179,19 @@ def create_notion_database(token: str, parent_page_id: str) -> str:
         }
     }
 
-    response = requests.post(
-        "https://api.notion.com/v1/databases",
-        headers=headers,
-        json=schema
-    )
-
-    data = response.json()
-    return data.get("id")
+    response = None
+    try:
+        response = requests.post(
+            "https://api.notion.com/v1/databases",
+            headers=headers,
+            json=schema,
+            timeout=10
+        )
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as e:
+        return {
+            "error": str(e),
+            "error_type": type(e).__name__,
+            "status_code": response.status_code if response else None
+        }
